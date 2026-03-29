@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta charset="UTF-8"> 
+  <title>For You 💖</title> 
+  <style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background-color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+  width: 100%;
+  padding: 20px;
+}
+
+h1 {
+  color: #ff4d4d;
+  font-size: 85px;
+}
+
+h2 {
+  font-size: 55px;
+}
+
+img {
+  width: 600px;
+  max-width: 90vw;
+  border-radius: 15px;
+  margin: 20px 0;
+}
+
+button {
+  padding: 35px 80px;
+  font-size: 55px;
+  margin: 10px;
+  cursor: pointer;
+  border-radius: 12px;
+  border: none;
+}
+
+#yes {
+  background-color: #4CAF50;
+  color: white;
+}
+
+#no {
+  background-color: #f44336;
+  color: white;
+}
+</style> 
+ </head> 
+ <body> 
+  <div class="container"> 
+   <h1>Pwede ba kitang ligawan?</h1> 
+   <img id="image" src="https://media.tenor.com/T0jLuT_I0qUAAAAM/this-is-for-you-cat-flower.gif"> 
+   <h2 id="result"></h2> <button id="yes" onclick="yesAnswer()">Oo</button> <button id="no" onclick="noAnswer()">No</button> 
+  </div> 
+  <script>
+let noCount = 0;
+
+let noTexts = [
+  "Oo😤",
+  "Ih basta!!",
+  "Ayaw ko nga",
+  "Edi umiyak ka d'yan!",
+  "Last na ‘to!"
+];
+
+function yesAnswer() {
+  let img = document.getElementById("image");
+  let text = document.getElementById("result");
+
+  text.innerHTML = "Sabi ko na e, type mo din ako HAHAHAHAHA";
+  img.src = "https://media.tenor.com/r-sIqRnUnJoAAAAM/funny-jump.gif";
+}
+
+function noAnswer() {
+  noCount++;
+
+  let img = document.getElementById("image");
+  let text = document.getElementById("result");
+  let yesBtn = document.getElementById("yes");
+  let noBtn = document.getElementById("no");
+
+  if (noCount <= noTexts.length) {
+    noBtn.innerHTML = noTexts[noCount - 1];
+  }
+
+  if (noCount == 1) {
+    img.src = "https://media.tenor.com/wk8ueqUDJBsAAAAM/cat-cry-cute.gif";
+    text.innerHTML = "Legit ba? 😔";
+  } 
+  else if (noCount == 2) {
+    img.src = "https://media.tenor.com/EGneBJlyNGoAAAAM/cat-crying-cat.gif";
+    text.innerHTML = "Bakit ayaw mo? 😭";
+  } 
+  else if (noCount == 3) {
+    img.src = "https://media.tenor.com/rIVI9zKfEcIAAAAM/puppy-dog-eyes-sad.gif";
+    text.innerHTML = "Umo-o ka na kasiii";
+  } 
+  else if (noCount == 4) {
+    img.src = "https://media.tenor.com/eEjOl43x05YAAAAM/cat-crying.gif";
+    text.innerHTML = "Luhh kapag ako umiyak 😭";
+  } 
+  else if (noCount == 5) {
+    img.src = "https://media.tenor.com/fhwDus-QauQAAAAM/rizz-face-rizz.gif";
+    text.innerHTML = "Wala ka ng no choice HAHAHAHAHAHA";
+
+    yesBtn.style.display = "none";
+
+    noBtn.innerHTML = "Ano pa nga ba😌";
+    noBtn.style.backgroundColor = "#4CAF50";
+
+    noBtn.style.fontSize = "60px";
+    noBtn.style.padding = "40px 90px";
+
+    noBtn.onclick = yesAnswer;
+  }
+}
+</script> 
+ </body>
+</html>
